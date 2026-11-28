@@ -1,0 +1,38 @@
+{
+  "name": "Block Drop - Jeu de Puzzle",
+  "short_name": "Block Drop",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0F0F1A",
+  "theme_color": "#0F0F1A",
+  "description": "Block Drop - Jeu de puzzle néon sur grille avec mode Classique, mode Challenge, thèmes et avatars à débloquer.",
+  "orientation": "portrait-primary",
+  "categories": ["games", "puzzle"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

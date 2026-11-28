@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <base href="/drop-box/">
+
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Block Drop - Jeu de puzzle néon sur grille. Jouez en mode Classique ou Challenge directement depuis votre navigateur ou installé en PWA.">
+  <meta name="theme-color" content="#0F0F1A">
+
+  <!-- PWA / Mobile Web App (Android & iOS) -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Block Drop">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon & Manifest -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <title>Block Drop</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #0F0F1A;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #pwa-loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #0F0F1A 0%, #1A1A4E 50%, #0F0F1A 100%);
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      z-index: 9999;
+      transition: opacity 0.35s ease;
+    }
+
+    #pwa-loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loader-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #00CFFF, #9B00FF);
+      box-shadow: 0 0 30px rgba(0, 207, 255, 0.55);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 16px;
+      box-sizing: border-box;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    .loader-logo span {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 6px;
+    }
+
+    .loader-title {
+      margin-top: 22px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-shadow: 0 0 18px rgba(0, 207, 255, 0.7);
+    }
+
+    .loader-status {
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: rgba(102, 230, 255, 0.75);
+      text-transform: uppercase;
+    }
+
+    #pwa-install-btn {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom, 12px) + 14px);
+      right: 14px;
+      z-index: 9998;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00CFFF, #9B00FF);
+      color: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 22px rgba(0, 207, 255, 0.45);
+      cursor: pointer;
+    }
+
+    #ios-install-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.78);
+      padding: 20px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .ios-box {
+      max-width: 340px;
+      background: #101028;
+      border: 1.5px solid #00CFFF;
+      border-radius: 22px;
+      padding: 22px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .ios-box p {
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .ios-box button {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #00CFFF, #9B00FF);
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(0.95); }
+      50% { transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+  <div id="pwa-loader" aria-label="Chargement de Block Drop">
+    <div class="loader-logo" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <div class="loader-title">BLOCK DROP</div>
+    <div class="loader-status">Chargement...</div>
+  </div>
+
+  <button id="pwa-install-btn" type="button">⬇ INSTALLER L'APP</button>
+
+  <div id="ios-install-modal">
+    <div class="ios-box">
+      <h3 style="margin-top:0">Installer Block Drop sur iOS</h3>
+      <p>
+        1. Appuyez sur le bouton <strong>Partager</strong> dans Safari.<br>
+        2. Choisissez <strong>Sur l'écran d'accueil</strong>.<br>
+        3. Appuyez sur <strong>Ajouter</strong>.
+      </p>
+      <button id="ios-install-close" type="button">FERMER</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let deferredPrompt = null;
+      const btn = document.getElementById('pwa-install-btn');
+      const iosModal = document.getElementById('ios-install-modal');
+      const iosClose = document.getElementById('ios-install-close');
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (!isStandalone) btn.style.display = 'inline-flex';
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        btn.style.display = 'none';
+      });
+
+      if (isIOS && !isStandalone) {
+        btn.style.display = 'inline-flex';
+      }
+
+      btn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          btn.style.display = 'none';
+        } else if (isIOS) {
+          iosModal.style.display = 'grid';
+        }
+      });
+
+      iosClose.addEventListener('click', () => {
+        iosModal.style.display = 'none';
+      });
+    })();
+  </script>
+
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
